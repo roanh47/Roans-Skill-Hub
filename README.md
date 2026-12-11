@@ -1,26 +1,31 @@
 # Roans Skill Hub
 
-Alle skills in één repo, zodat je ze in één keer binnenhaalt. Elke map is een
-kopie van een eigen repo, daar staan ook de releases en de tags.
+Every skill in one repo, so a new machine takes one clone. Each folder is a copy
+of its own repo, where the releases and tags live.
 
-| Map | Waar het voor is |
+| Folder | What it is |
 | --- | --- |
-| `Roans-Writing-Style-Skill` | Tekst schrijven in mijn stem, met een stijlcontrole-script |
-| `Roans-Hanze-Document-Skill` | Documenten opmaken zoals de Hanze-docenten het verwachten |
-| `Roans-Notion-Skill` | Notion-pagina's aanpassen zonder de hele pagina te overschrijven |
-| `Roans-Terminal-Screenshot-Skill` | Terminal-output als PNG-screenshot voor bewijs |
+| `Roans-Writing-Style-Skill` | Writes text in my voice, with a style checker that counts the leftovers |
+| `Roans-Hanze-Document-Skill` | Formats documents the way the Hanze teachers expect |
+| `Roans-Notion-Skill` | Patches Notion pages without overwriting the whole page |
+| `Roans-Terminal-Screenshot-Skill` | Renders real terminal output as a PNG screenshot for proof |
+| `watermarks-remover` | Third party tool by Guillaume Meyer (MIT) that strips AI watermarks from content you own |
 
-## Gebruiken
+## Using
 
-Clone deze repo en pak de map die je nodig hebt:
+Clone this repo and take the folder you need:
 
 ```bash
 git clone https://github.com/roanh47/Roans-Skill-Hub.git
 cp -R Roans-Skill-Hub/Roans-Terminal-Screenshot-Skill ~/skills/
 ```
 
-## Bijwerken
+## Updating
 
-De mappen zijn kopieën, geen submodules. Verandert een skill, dan haal je die
-losse repo opnieuw op en kopieert de map opnieuw. Zo werkt de tag-workflow in de
-losse repo's gewoon door.
+The folders are copies, not submodules. When a skill changes, fetch its own repo
+again and replace the folder. That keeps the tag workflow in the separate repos
+working.
+
+The `watermarks-remover` folder belongs to someone else. It keeps its own
+LICENSE and is copied here unchanged, so take updates from
+[guillaumemeyer/watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover).
