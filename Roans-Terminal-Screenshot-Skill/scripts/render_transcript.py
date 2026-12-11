@@ -56,27 +56,38 @@ def main() -> int:
     ap.add_argument("output", help="waar de PNG moet komen")
     ap.add_argument("--seed", type=int, default=0, help="andere margecombinatie")
     ap.add_argument("--font-size", type=int, default=19)
-    ap.add_argument("--line-height", type=int, default=29)
+    ap.add_argument(
+        "--line-height",
+        type=int,
+        default=0,
+        help="regelafstand in pixels; 0 kiest 1.2x de fontgrootte, zoals Terminal",
+    )
     ap.add_argument("--font", help="pad naar een .ttf of .ttc")
     ap.add_argument("--font-index", type=int, default=0, help="index in een .ttc")
     ap.add_argument("--no-prompt", action="store_true", help="geen prompt met cursor")
-    ap.add_argument("--min-width", type=int, default=700)
+    ap.add_argument(
+        "--min-width",
+        type=int,
+        default=0,
+        help="minimale breedte; standaard precies zo breed als de tekst plus marges",
+    )
     args = ap.parse_args()
 
     regels = lees_regels(args.transcript)
-    if not args.no_prompt:
-        regels = regels + ["$ "]
 
     # Zelfde seed geeft hetzelfde resultaat, zodat een render reproduceerbaar is.
     zaad = args.seed or (hash(args.transcript) & 0xFFFF)
     rnd = random.Random(zaad)
-    links = rnd.randint(12, 20)
-    rechts = rnd.randint(70, 150)
-    boven = rnd.randint(10, 15)
-    onder = rnd.randint(28, 46)
+    links = rnd.randint(11, 21)
+    rechts = rnd.randint(62, 158)
+    boven = rnd.randint(9, 17)
+    onder = rnd.randint(24, 50)
 
     font = ImageFont.truetype(kies_font(args.font), args.font_size, index=args.font_index)
-    regel_hoogte = args.line_height
+    regel_hoogte = args.line_height or max(args.font_size + 3, round(args.font_size * 1.2))
+
+    if not args.no_prompt:
+        regels = regels + ["$ "]
 
     tekst_breedte = int(max(font.getlength(regel) for regel in regels))
     breedte = max(args.min_width, links + tekst_breedte + rechts)
@@ -94,12 +105,15 @@ def main() -> int:
         teken.text((links, y), "$ ", font=font, fill=FG)
         cursor_x = links + int(font.getlength("$ ")) + 2
         teken.rectangle(
-            [cursor_x, y + 3, cursor_x + 9, y + 21],
+            [cursor_x, y + 4, cursor_x + 9, y + 4 + args.font_size],
             fill=CURSOR,
         )
 
     img.save(args.output)
-    print(f"{args.output} {breedte}x{hoogte} ({len(regels)} regels, seed {zaad})")
+    print(
+        f"{args.output} {breedte}x{hoogte} "
+        f"({len(regels)} regels, marge {links}/{boven}/{rechts}/{onder}, seed {zaad})"
+    )
     return 0
 
 

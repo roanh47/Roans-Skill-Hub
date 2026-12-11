@@ -1,7 +1,7 @@
 ---
 name: roans-terminal-screenshot-skill
 description: "Turns real terminal output into a PNG that looks like a cropped terminal screenshot. For assignments that require screenshot proof on a machine without a GUI."
-version: 1.1.0
+version: 1.2.0
 author: Roan
 license: personal
 metadata:
@@ -24,6 +24,11 @@ assignment, that is the same as lying on your submission.
 
 Say how the image was made when you hand it in. A teacher is allowed to know it
 is a rendering of real output, not a capture of your screen.
+
+The prompt is `$ ` and nothing else. Do not type a `user@host` prompt into the
+transcript to look more real: then the only part of the image that is not real
+output is the prompt itself. A captured session that already contains a shell
+prompt may keep it as it is.
 
 ## Step 1: run it and save the transcript
 
@@ -59,13 +64,16 @@ python3 scripts/render_transcript.py /tmp/transcript.txt screenshot.png
 Options:
 
 - `--seed 7` picks another set of margins, useful when making several images
-- `--font-size 19` and `--line-height 29` are the defaults
+- `--font-size 19` is the default, `--line-height` follows it at 1.2x (23 pixels)
 - `--font /path/Menlo.ttc` when the script cannot find a monospace font
 - `--no-prompt` leaves out the prompt and cursor, for a command that is still running
 
-The script prints the file name and the dimensions. Open the image with the
-image read tool afterwards: no cut off lines, no empty band on the left, and the
-text has to match the transcript.
+The image is as wide as the text plus uneven margins, with no forced minimum width,
+so short transcripts do not get an empty band on the right.
+
+The script prints the file name, the size, the four margins it drew and the seed.
+Open the image with the image read tool afterwards: no cut off lines, and the text
+has to match the transcript.
 
 ## Step 3: check the result
 
@@ -107,6 +115,7 @@ import -window root shot.png
 ## Pitfalls
 
 - Docker on colima mounts your home, not `/tmp`. Keep test files under your home or mount them explicitly.
+- Containers have no systemd, so a script that ends with `systemctl restart` fails there. Fall back to `apache2ctl graceful` or start the service by hand.
 - Permission errors cannot be tested as root inside a container. Make the file unreadable and run as `65534` with `setpriv --reuid=65534 --regid=65534 --clear-groups`.
 - A script that uses `cp` returns a different message than you expect when permissions are wrong. Read the transcript, not just the image.
 - ANSI colours are not carried over. Everything is one colour by default.
