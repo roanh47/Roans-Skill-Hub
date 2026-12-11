@@ -9,7 +9,7 @@ of its own repo, where the releases and tags live.
 | `Roans-Hanze-Document-Skill` | Formats documents the way the Hanze teachers expect |
 | `Roans-Notion-Skill` | Patches Notion pages without overwriting the whole page |
 | `Roans-Terminal-Screenshot-Skill` | Renders real terminal output as a PNG screenshot for proof |
-| `watermarks-remover` | Third party tool by Guillaume Meyer (MIT) that strips AI watermarks from content you own |
+| `guillaumemeyer/watermarks-remover` | Third party tool by Guillaume Meyer (MIT) that strips AI watermarks from content you own |
 
 ## Using
 
@@ -26,6 +26,6 @@ The folders are copies, not submodules. When a skill changes, fetch its own repo
 again and replace the folder. That keeps the tag workflow in the separate repos
 working.
 
-The `watermarks-remover` folder belongs to someone else. It keeps its own
+The `guillaumemeyer/` folder belongs to someone else. It keeps its own
 LICENSE and is copied here unchanged, so take updates from
 [guillaumemeyer/watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover).
