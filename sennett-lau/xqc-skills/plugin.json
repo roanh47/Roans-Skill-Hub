@@ -1,7 +1,0 @@
-{
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "xqc",
-  "version": "0.1.0",
-  "description": "Unofficial xQc-inspired skills. Zerg launches a 10× swarm. Hallucinate turns a loose brief into an original, tested idea.",
-  "author": { "name": "sennett-lau" }
-}
