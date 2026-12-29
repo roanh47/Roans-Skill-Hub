@@ -10,6 +10,7 @@ of its own repo, where the releases and tags live.
 | `Roans-Notion-Skill` | Patches Notion pages without overwriting the whole page |
 | `Roans-Terminal-Screenshot-Skill` | Renders real terminal output as a PNG screenshot for proof |
 | `guillaumemeyer/watermarks-remover` | Third party tool by Guillaume Meyer (MIT) that strips AI watermarks from content you own |
+| `sennett-lau/xqc-skills` | Third party skill pack by sennett-lau (MIT): **zerg** (10× the swarm) and **hallucinate** (creative direction) |
 
 ## Using
 
@@ -26,6 +27,8 @@ The folders are copies, not submodules. When a skill changes, fetch its own repo
 again and replace the folder. That keeps the tag workflow in the separate repos
 working.
 
-The `guillaumemeyer/` folder belongs to someone else. It keeps its own
-LICENSE and is copied here unchanged, so take updates from
-[guillaumemeyer/watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover).
+The `guillaumemeyer/` and `sennett-lau/` folders belong to someone else. They keep
+their own LICENSE and are copied here unchanged, so take updates from
+[guillaumemeyer/watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover)
+and [sennett-lau/xqc-skills](https://github.com/sennett-lau/xqc-skills). The two
+Hermes skills are `sennett-lau/xqc-skills/skills/zerg` and `.../skills/hallucinate`.

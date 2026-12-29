@@ -1,0 +1,12 @@
+{
+  "name": "xqc-skills",
+  "interface": { "displayName": "xQc Skills" },
+  "plugins": [
+    {
+      "name": "xqc",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}
