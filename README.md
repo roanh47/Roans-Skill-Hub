@@ -13,7 +13,7 @@ whole upstream repo and no duplicate copies.
 | `Roans-Terminal-Screenshot-Skill` | Renders real terminal output as a PNG screenshot for proof |
 | `guillaumemeyer/watermarks-remover` | Third party tool by Guillaume Meyer (MIT) that strips AI watermarks from content you own |
 | `heydamir/unslop` | Third party skill by heydamir (CC BY 4.0): makes AI-built UIs stop looking slop |
-| `xqc/` | Third-party xQc skills from [mathlance/xqc-slop-prompts](https://github.com/mathlance/xqc-slop-prompts), only the skill folders: `swarm-it`, `zerg-it`, `hallucinate`, `megacook`, `do-the-git-thing`, `gauntlet-loop`, `see-the-guys`, `youre-fired` |
+| `mathlance/xqc-slop-prompts` | Third party skill pack by mathlance: swarm-it, zerg-it, hallucinate, megacook, do-the-git-thing, gauntlet-loop, see-the-guys, youre-fired |
 
 ## Using
 
@@ -33,6 +33,5 @@ working.
 The `guillaumemeyer/`, `heydamir/` and `xqc/` folders belong to someone else.
 Updates come from upstream: [guillaumemeyer/watermarks-remover](https://github.com/guillaumemeyer/watermarks-remover),
 [heydamir/unslop](https://github.com/heydamir/unslop) and
-[mathlance/xqc-slop-prompts](https://github.com/mathlance/xqc-slop-prompts) (`skills/` → `xqc/`).
-Note: xqc-slop-prompts has no license file upstream; it is copied only as the skill
-folders, with this source noted.
+[mathlance/xqc-slop-prompts](https://github.com/mathlance/xqc-slop-prompts) (whole repo in
+`mathlance/xqc-slop-prompts/`, copied unchanged).
